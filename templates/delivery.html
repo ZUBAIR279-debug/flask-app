@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+    <style>
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* ===== Container ===== */
+        .menu-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== Header ===== */
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .menu-header a {
+            background: #38bdf8;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .menu-header a:hover {
+            background: #0ea5e9;
+        }
+
+        /* ===== Menu Grid ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* ===== Menu Card ===== */
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ===== Item Name ===== */
+        .menu-item h2 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        /* ===== Item Description ===== */
+        .menu-item p {
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        /* ===== Price ===== */
+        .menu-item .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 16px;
+        }
+
+        /* ===== Buttons ===== */
+        .menu-item a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.3s ease, transform 0.2s ease, color 0.3s ease;
+        }
+
+        .menu-item a:first-of-type {
+            background: #38bdf8;
+            color: #000;
+        }
+
+        .menu-item a:last-of-type {
+            background: transparent;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .menu-item a:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-item a:first-of-type:hover {
+            background: #0ea5e9;
+        }
+
+        .menu-item a:last-of-type:hover {
+            background: #38bdf8;
+            color: #000;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .menu-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .menu-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    <h2>Free Home Delivery Menu</h2>
+    {% for item in items %}
+    <div>
+        <h4>{{ item['name'] }}</h4>
+        <p>{{ item['description'] }}</p>
+        <p>Price: ${{ item['price'] }}</p>
+        <a href="{{ url_for('add_to_cart', item_id=item['id']) }}">Add to Cart</a>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('cart_delivery') }}">Go to Cart</a>
+</body>
+
+</html>

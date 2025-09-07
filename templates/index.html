@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista Restaurant</title>
+
+    <!-- Link CSS file -->
+    <!-- CSS link ke upar ya niche likh do -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+
+
+</head>
+
+<body>
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="logo">
+            <!-- <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Bella Vista Logo" width="120"> -->
+            <h1>Bella Vista</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="{{ url_for('menu') }}">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#reservations">Reservations</a></li>
+                <li><a href="{{ url_for('admin_login') }}">Admin</a></li>
+                <a href="{{ url_for('delivery') }}" class="btn">Free Home Delivery</a>
+
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+  <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Elegant Restaurant Interior">
+  <div class="hero-text">
+    <h1>Welcome to Bella Vista</h1>
+    <p>Experience culinary excellence in the heart of the city</p>
+    <a href="{{ url_for('reservations') }}" class="btn">Book Your Seat First</a>
+
+  </div>
+</div>
+
+
+    <!-- Hero Section -->
+    <!-- <section id="home" class="hero">
+        <div class="hero-image">
+            [Hero Banner Image - Elegant Restaurant Interior]
+        </div>
+        <div class="hero-content">
+            <h1>Welcome to Bella Vista</h1>
+            <p>Experience culinary excellence in the heart of the city</p>
+            <button class="cta-button">Book Table</button>
+        </div>
+    </section> -->
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>Our Story</h2>
+        <p>
+            Since 1985, Bella Vista has been serving authentic Italian cuisine with a modern twist.
+            Our passion for fresh ingredients, traditional recipes, and exceptional service has made us
+            a beloved destination for food enthusiasts. Located in the heart of downtown, our restaurant
+            combines elegant ambiance with warm hospitality, creating unforgettable dining experiences
+            for our guests. Our head chef, Marco Rossi, brings over 20 years of culinary expertise from
+            Naples, ensuring every dish tells a story of Italian heritage and innovation.
+        </p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <h2>Our Menu</h2>
+
+        <div class="menu-category">
+            <h3>Starters</h3>
+            <div class="menu-item">
+                <h4>Bruschetta Classica</h4>
+                <p>Toasted bread with fresh tomatoes, basil, and garlic</p>
+                <span class="price">$12</span>
+            </div>
+            <div class="menu-item">
+                <h4>Antipasto Platter</h4>
+                <p>Selection of cured meats, cheeses, and marinated vegetables</p>
+                <span class="price">$18</span>
+            </div>
+            <div class="menu-item">
+                <h4>Arancini Siciliani</h4>
+                <p>Crispy risotto balls stuffed with mozzarella and herbs</p>
+                <span class="price">$14</span>
+            </div>
+            <div class="menu-item">
+                <h4>Carpaccio di Manzo</h4>
+                <p>Thinly sliced raw beef with arugula and parmesan</p>
+                <span class="price">$16</span>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>Main Course</h3>
+            <div class="menu-item">
+                <h4>Spaghetti Carbonara</h4>
+                <p>Traditional Roman pasta with eggs, pecorino, and pancetta</p>
+                <span class="price">$22</span>
+            </div>
+            <div class="menu-item">
+                <h4>Osso Buco alla Milanese</h4>
+                <p>Braised veal shanks with risotto and gremolata</p>
+                <span class="price">$34</span>
+            </div>
+            <div class="menu-item">
+                <h4>Branzino al Sale</h4>
+                <p>Mediterranean sea bass baked in sea salt crust</p>
+                <span class="price">$28</span>
+            </div>
+            <div class="menu-item">
+                <h4>Risotto ai Funghi Porcini</h4>
+                <p>Creamy risotto with wild porcini mushrooms and truffle oil</p>
+                <span class="price">$26</span>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>Desserts</h3>
+            <div class="menu-item">
+                <h4>Tiramisu Della Casa</h4>
+                <p>Classic Italian dessert with espresso-soaked ladyfingers</p>
+                <span class="price">$10</span>
+            </div>
+            <div class="menu-item">
+                <h4>Panna Cotta ai Frutti di Bosco</h4>
+                <p>Vanilla panna cotta with mixed berry compote</p>
+                <span class="price">$9</span>
+            </div>
+            <div class="menu-item">
+                <h4>Cannoli Siciliani</h4>
+                <p>Traditional Sicilian pastry filled with sweet ricotta</p>
+                <span class="price">$8</span>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>Drinks</h3>
+            <div class="menu-item">
+                <h4>Chianti Classico</h4>
+                <p>Full-bodied red wine from Tuscany</p>
+                <span class="price">$8/glass</span>
+            </div>
+            <div class="menu-item">
+                <h4>Prosecco di Valdobbiadene</h4>
+                <p>Premium Italian sparkling wine</p>
+                <span class="price">$10/glass</span>
+            </div>
+            <div class="menu-item">
+                <h4>Espresso Romano</h4>
+                <p>Traditional Italian espresso with lemon twist</p>
+                <span class="price">$4</span>
+            </div>
+            <div class="menu-item">
+                <h4>Limoncello</h4>
+                <p>Homemade lemon liqueur from Amalfi Coast</p>
+                <span class="price">$7</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2>Gallery</h2>
+        <div class="image-grid">
+            <img src="#" alt="Signature Pasta Dish">
+            <img src="#" alt="Restaurant Interior">
+            <img src="#" alt="Fresh Seafood Platter">
+            <img src="#" alt="Wine Selection">
+            <img src="#" alt="Chef Preparing Food">
+            <img src="#" alt="Elegant Table Setting">
+            <img src="#" alt="Dessert Presentation">
+            <img src="#" alt="Outdoor Terrace">
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <h2>What Our Guests Say</h2>
+
+        <div class="review">
+            <p>"Absolutely fantastic dining experience! The osso buco was perfectly cooked and the service was
+                impeccable. The atmosphere is both elegant and welcoming. We'll definitely be back!"</p>
+            <h4>- Sarah Johnson</h4>
+        </div>
+
+        <div class="review">
+            <p>"Best Italian restaurant in the city! Chef Marco's carbonara is authentic and delicious. The wine
+                selection is excellent too. Perfect for a romantic dinner or business meeting."</p>
+            <h4>- Michael Chen</h4>
+        </div>
+
+        <div class="review">
+            <p>"Bella Vista never disappoints. From the warm bread service to the incredible tiramisu, every detail is
+                perfect. The staff treats you like family. Highly recommended!"</p>
+            <h4>- Emma Rodriguez</h4>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Visit Us</h2>
+
+        <div class="contact-info">
+            <div class="address">
+                <h3>Address</h3>
+                <p>123 Main Street<br>
+                    Downtown District<br>
+                    City, State 12345</p>
+            </div>
+
+            <div class="phone">
+                <h3>Phone</h3>
+                <p>(555) 123-4567</p>
+            </div>
+
+            <div class="email">
+                <h3>Email</h3>
+                <p>info@bellavista.com</p>
+            </div>
+
+            <div class="hours">
+                <h3>Opening Hours</h3>
+                <p>Monday - Thursday: 5:00 PM - 10:00 PM<br>
+                    Friday - Saturday: 5:00 PM - 11:00 PM<br>
+                    Sunday: 4:00 PM - 9:00 PM</p>
+            </div>
+        </div>
+
+        <div class="map">
+            <iframe src="#" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-media">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">[Facebook Icon]</a>
+                    <a href="#" aria-label="Instagram">[Instagram Icon]</a>
+                    <a href="#" aria-label="Twitter">[Twitter Icon]</a>
+                </div>
+            </div>
+
+            <div class="newsletter">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to our newsletter for special offers and events</p>
+                <form>
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p>123 Main Street, Downtown District</p>
+                <p>(555) 123-4567</p>
+                <p>info@bellavista.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bella Vista Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

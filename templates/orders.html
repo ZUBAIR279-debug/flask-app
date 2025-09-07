@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>All Orders</h2>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Total Price</th>
+        <th>Status</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order['id'] }}</td>
+        <td>{{ order['user_name'] }}</td>
+        <td>{{ order['item_name'] }}</td>
+        <td>{{ order['quantity'] }}</td>
+        <td>${{ order['total_price'] }}</td>
+        <td>{{ order['status'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery - Bella Vista</title>
+  <style>
+    body { margin:0; background:#0b1320; color:#fff; font-family:system-ui, Arial, sans-serif; }
+    .wrap { max-width:1200px; margin:0 auto; padding:32px 20px; }
+    h1 { color:#ffcc00; font-size:32px; margin:0 0 16px; text-align:center; }
+    .note { text-align:center; color:#9fb3c8; margin-bottom:24px; font-size:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
+    .card { background:#111a2b; border:1px solid #1e2a40; border-radius:12px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.4); }
+    .card img { display:block; width:100%; height:180px; object-fit:cover; background:#08101f; }
+    .cap { padding:10px 12px; color:#d7e1ee; font-size:14px; text-align:center; border-top:1px solid #1e2a40; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Gallery</h1>
+    <div class="note">If images don’t show, check exact filenames inside static/images and try hard refresh.</div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/food1.jpg') }}" alt="Signature Dish">
+        <div class="cap">Signature Dish</div>
+      </div>
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/food2.jpg') }}" alt="Dessert">
+        <div class="cap">Dessert</div>
+      </div>
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/food3.jpg') }}" alt="Seafood">
+        <div class="cap">Seafood</div>
+      </div>
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/food4.jpg') }}" alt="Wine Selection">
+        <div class="cap">Wine Selection</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
